@@ -1,15 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello</title>
+  <title>Мобільний дизайн: Android, iOS і AI</title>
   <style>
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; }
-    h1 { font-size: 4rem; font-weight: 600; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0b0b0f; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; }
+    .stage { position: fixed; inset: 0 0 56px 0; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .stage img { max-width: 100%; max-height: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.5); user-select: none; }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; justify-content: center; gap: 16px; }
+    button { background: #2a2a35; color: #fff; border: 0; border-radius: 999px; width: 40px; height: 40px; font-size: 18px; cursor: pointer; }
+    button:hover { background: #3c3cff; }
+    .count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; opacity: .8; }
+    .hint { position: fixed; top: 10px; right: 14px; font-size: 12px; opacity: .45; }
   </style>
 </head>
 <body>
-  <h1>hello</h1>
+  <div class="stage"><img id="slide" alt="Слайд"></div>
+  <div class="bar">
+    <button id="prev" aria-label="Попередній слайд">‹</button>
+    <span class="count" id="count"></span>
+    <button id="next" aria-label="Наступний слайд">›</button>
+    <button id="full" aria-label="На весь екран">⛶</button>
+  </div>
+  <div class="hint">← → або клік</div>
+  <script>
+    const TOTAL = 24;
+    const src = n => `slides/${String(n).padStart(2, '0')}.png`;
+    const img = document.getElementById('slide'), count = document.getElementById('count');
+    let n = Math.min(Math.max(parseInt(location.hash.slice(1)) || 1, 1), TOTAL);
+    function show(k) {
+      n = Math.min(Math.max(k, 1), TOTAL);
+      img.src = src(n); img.alt = `Слайд ${n}`;
+      count.textContent = `${n} / ${TOTAL}`;
+      history.replaceState(null, '', `#${n}`);
+      if (n < TOTAL) new Image().src = src(n + 1);
+    }
+    document.getElementById('prev').onclick = () => show(n - 1);
+    document.getElementById('next').onclick = () => show(n + 1);
+    img.onclick = e => show(e.offsetX < img.clientWidth / 3 ? n - 1 : n + 1);
+    document.getElementById('full').onclick = () =>
+      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    addEventListener('keydown', e => {
+      if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(n + 1); }
+      if (['ArrowLeft', 'PageUp'].includes(e.key)) show(n - 1);
+      if (e.key === 'Home') show(1);
+      if (e.key === 'End') show(TOTAL);
+      if (e.key === 'f') document.getElementById('full').click();
+    });
+    let x0 = null;
+    addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+    addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) show(d < 0 ? n + 1 : n - 1); x0 = null; });
+    show(n);
+  </script>
 </body>
 </html>
