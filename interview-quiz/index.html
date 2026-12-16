@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Квіз: співбесіда UI/UX Junior / Middle</title>
+<style>
+  :root {
+    --bg: #F4F4F6; --card: #FFFFFF; --ink: #14141F; --muted: #6B6B7B; --line: #E4E4EA;
+    --junior: #16A34A; --junior-bg: #DCFCE7;
+    --middle: #7C3AED; --middle-bg: #EDE9FE;
+    --cases: #EA580C; --cases-bg: #FFEDD5;
+    --mix: #2563EB; --mix-bg: #DBEAFE;
+    --ok: #16A34A; --ok-bg: #ECFDF3; --bad: #DC2626; --bad-bg: #FEF2F2;
+    --accent: var(--mix); --accent-bg: var(--mix-bg);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 10px 0 12px; }
+  p.lead { font-size: 18px; line-height: 1.5; color: #3D3D4D; margin: 0 0 28px; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .level { text-align: left; border: 2px solid transparent; background: var(--card); border-radius: 20px; padding: 20px;
+    cursor: pointer; font: inherit; color: inherit; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; transition: transform .15s, border-color .15s, box-shadow .15s; }
+  .level:hover, .level:focus-visible { transform: translateY(-2px); border-color: var(--c); box-shadow: 0 8px 24px rgba(20,20,31,.08); outline: none; }
+  .level .pill { display: inline-block; background: var(--c); color: #fff; font-weight: 700; font-size: 14px; padding: 5px 12px; border-radius: 99px; }
+  .level .desc { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .level .n { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--c); }
+  .rules { margin-top: 28px; background: var(--card); border-radius: 16px; padding: 18px 20px; font-size: 15px; line-height: 1.55; color: #3D3D4D; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .back { background: none; border: 0; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; padding: 6px 0; }
+  .back:hover { color: var(--ink); }
+  .score { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .progress { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 22px; }
+  .progress > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .3s; }
+  .qcard { background: var(--card); border-radius: 24px; padding: 28px; box-shadow: 0 1px 2px rgba(20,20,31,.04); }
+  .meta { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .meta .num { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .meta .tag { background: var(--accent-bg); color: var(--accent); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; }
+  .q { font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; font-weight: 700; margin: 0 0 22px; }
+  .opts { display: grid; gap: 12px; }
+  .opt { display: flex; gap: 14px; align-items: flex-start; text-align: left; width: 100%; font: inherit; font-size: 16px; line-height: 1.45; color: var(--ink);
+    background: #F8F8FA; border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px; cursor: pointer; transition: border-color .15s, background .15s, transform .1s; }
+  .opt:hover:not(:disabled), .opt:focus-visible { border-color: var(--accent); background: #fff; outline: none; }
+  .opt:active:not(:disabled) { transform: scale(.99); }
+  .opt .k { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1.5px solid var(--line); font-weight: 700; font-size: 14px; color: var(--muted); }
+  .opt:disabled { cursor: default; }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .opt.correct .k { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .opt.wrong .k { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt.dim { opacity: .55; }
+  .feedback { margin-top: 18px; border-radius: 16px; padding: 16px 18px; font-size: 15px; line-height: 1.55; display: none; }
+  .feedback.show { display: block; animation: pop .25s ease; }
+  .feedback.ok { background: var(--ok-bg); }
+  .feedback.bad { background: var(--bad-bg); }
+  .feedback b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .next { margin-top: 18px; width: 100%; font: inherit; font-weight: 700; font-size: 17px; color: #fff; background: var(--ink);
+    border: 0; border-radius: 14px; padding: 16px; cursor: pointer; display: none; }
+  .next.show { display: block; }
+  .next:hover { background: var(--accent); }
+  .keys { margin-top: 14px; text-align: center; font-size: 13px; color: var(--muted); }
+  @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .result { text-align: center; }
+  .big { font-size: 72px; font-weight: 800; line-height: 1; margin: 18px 0 8px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .verdict { font-size: 22px; font-weight: 700; margin: 8px 0 6px; }
+  .result p { color: #3D3D4D; font-size: 16px; line-height: 1.5; margin: 0 auto 22px; max-width: 520px; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { font: inherit; font-weight: 700; font-size: 16px; border-radius: 14px; padding: 14px 22px; cursor: pointer; border: 2px solid var(--ink); background: var(--ink); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .review { text-align: left; margin-top: 30px; display: grid; gap: 12px; }
+  .review h3 { margin: 0 0 4px; font-size: 18px; }
+  .ritem { background: var(--card); border-radius: 16px; padding: 16px 18px; font-size: 15px; line-height: 1.5; border-left: 4px solid var(--bad); }
+  .ritem .rq { font-weight: 700; margin-bottom: 6px; }
+  .ritem .ra { color: var(--ok); font-weight: 600; }
+  .ritem .re { color: var(--muted); margin-top: 4px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Старт -->
+  <section id="start">
+    <div class="eyebrow">Projector · Тренування до співбесіди</div>
+    <h1>Квіз: співбесіда на UI/UX дизайнера</h1>
+    <p class="lead">Обери рівень. На кожне питання є 3 варіанти, правильний — лише один. Після відповіді побачиш пояснення, що хоче почути інтерв’юер.</p>
+    <div class="levels" id="levels"></div>
+    <div class="rules">⌨️ Можна грати з клавіатури: <b>1</b>, <b>2</b>, <b>3</b> — вибрати відповідь, <b>Enter</b> — далі. Варіанти щоразу перемішуються, тож проходь кілька разів.</div>
+  </section>
+
+  <!-- Гра -->
+  <section id="game" hidden>
+    <div class="top">
+      <button class="back" id="quit">← До рівнів</button>
+      <div class="score" id="score"></div>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="qcard">
+      <div class="meta"><span class="num" id="num"></span><span class="tag" id="tag"></span></div>
+      <h2 class="q" id="question"></h2>
+      <div class="opts" id="opts"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <button class="next" id="next">Далі →</button>
+    </div>
+    <div class="keys">1 · 2 · 3 — відповідь &nbsp;·&nbsp; Enter — далі</div>
+  </section>
+
+  <!-- Результат -->
+  <section id="result" class="result" hidden>
+    <div class="eyebrow" id="rlevel"></div>
+    <div class="big" id="rscore"></div>
+    <div class="verdict" id="verdict"></div>
+    <p id="rtext"></p>
+    <div class="btns">
+      <button class="btn" id="again">Пройти ще раз</button>
+      <button class="btn ghost" id="home">Обрати інший рівень</button>
+    </div>
+    <div class="review" id="review"></div>
+  </section>
+
+</div>
+
+<script>
+const LEVELS = {
+  junior: { name: "Junior", color: "var(--junior)", bg: "var(--junior-bg)", desc: "Основи UX/UI, процес, Figma, доступність і софт-скіли." },
+  middle: { name: "Middle", color: "var(--middle)", bg: "var(--middle-bg)", desc: "Портфоліо, дослідження, метрики, дизайн-системи, робота з командою." },
+  cases:  { name: "Кейси",  color: "var(--cases)",  bg: "var(--cases-bg)",  desc: "Ситуаційні питання для обох рівнів, включно з Figma AI." },
+  mix:    { name: "Усе разом", color: "var(--mix)", bg: "var(--mix-bg)",   desc: "15 випадкових питань з усіх рівнів." }
+};
+
+// [тег, питання, правильна відповідь, неправильна 1, неправильна 2, пояснення]
+const Q = {
+  junior: [
+    ["Основи UX", "Чим UX відрізняється від UI?",
+      "UX — це логіка та досвід взаємодії, UI — візуальний шар інтерфейсу",
+      "UX — дизайн для мобільних застосунків, UI — для вебсайтів",
+      "Це синоніми, різниці немає",
+      "UX відповідає за те, наскільки легко й зрозуміло людині досягти мети, UI — за те, як інтерфейс виглядає. Вони працюють разом: гарний UI не врятує поганий UX."],
+    ["Процес", "Який порядок роботи над проєктом найлогічніший?",
+      "Дослідження → wireframes → UI → тестування → ітерації",
+      "UI → тестування → дослідження → wireframes",
+      "Wireframes → UI → реліз, тестувати не обов’язково",
+      "Інтерв’юер хоче почути, що ти починаєш із розуміння проблеми й користувача, а не з кольорів, і що тестуєш рішення перед релізом."],
+    ["Дослідження", "Скільки респондентів зазвичай вистачає для якісного юзабіліті-тесту, щоб знайти більшість проблем?",
+      "Близько 5",
+      "Достатньо одного",
+      "Щонайменше 100",
+      "За дослідженнями Nielsen Norman Group, 5 користувачів знаходять більшість типових проблем. Краще кілька коротких раундів по 5, ніж один великий."],
+    ["UI", "Що з цього НЕ є засобом візуальної ієрархії?",
+      "Кількість шарів у файлі Figma",
+      "Розмір і вага шрифту",
+      "Контраст, колір і відступи",
+      "Ієрархію створюють розмір, вага, контраст, колір, відступи та положення на екрані. Структура шарів у Figma користувачу не видна."],
+    ["UI", "Навіщо дизайнеру система відступів 8pt?",
+      "Для консистентності макетів і простішої передачі в розробку",
+      "Щоб файл Figma менше важив",
+      "Це обов’язкова вимога App Store",
+      "Кратні 8 значення роблять інтерфейс ритмічним, прискорюють роботу і зменшують кількість «магічних чисел» для розробників."],
+    ["Компоненти", "Який стан кнопки показує, що дія зараз недоступна?",
+      "Disabled",
+      "Hover",
+      "Focus",
+      "Повний набір станів кнопки: default, hover, pressed, focus, disabled, loading. Disabled повідомляє, що дія недоступна, але краще ще й пояснити чому."],
+    ["Figma", "Для чого в Figma потрібен Auto Layout?",
+      "Щоб елементи автоматично підлаштовувалися під контент і розміри контейнера",
+      "Щоб створювати анімації між екранами",
+      "Щоб автоматично експортувати макет у код",
+      "Auto Layout робить компоненти адаптивними: кнопка розтягується під текст, список під кількість елементів. Анімації — це прототипування, а не Auto Layout."],
+    ["Accessibility", "Який мінімальний контраст звичайного тексту за WCAG рівня AA?",
+      "4.5:1",
+      "2:1",
+      "10:1",
+      "Для звичайного тексту WCAG AA вимагає контраст 4.5:1, для великого тексту (від 18pt або 14pt жирного) — 3:1."],
+    ["Accessibility", "Який мінімальний розмір тач-зони рекомендує Apple Human Interface Guidelines?",
+      "44 × 44 pt",
+      "24 × 24 pt",
+      "16 × 16 pt",
+      "Apple рекомендує 44×44 pt, Material Design — 48×48 dp. Сама іконка може бути меншою, але область натискання має бути не менша за ці значення."],
+    ["Софт-скіли", "Інтерв’юер критикує твій кейс. Яка реакція найкраща?",
+      "Уточнити, що саме не працює, і спокійно пояснити логіку своїх рішень",
+      "Захищати своє рішення до останнього",
+      "Мовчки погодитися з усіма зауваженнями",
+      "Інтерв’юер перевіряє, як ти працюєш із фідбеком: чи відділяєш себе від роботи, ставиш питання й аргументуєш рішення без образ."]
+  ],
+  middle: [
+    ["Портфоліо", "Як найкраще розповісти про кейс із портфоліо?",
+      "Проблема → твоя роль → рішення → результат у метриках",
+      "Показати всі екрани по черзі, від першого до останнього",
+      "Розповісти, якими інструментами та плагінами користувався",
+      "Middle-дизайнера оцінюють за впливом на продукт. Структура STAR і конкретні цифри переконують більше, ніж гарні екрани."],
+    ["Дослідження", "Треба зрозуміти, ЧОМУ користувачі кидають онбординг. Який метод підійде найкраще?",
+      "Глибинні інтерв’ю та юзабіліті-тести",
+      "Опитування з одним питанням «так / ні»",
+      "A/B-тест кольору кнопки",
+      "Питання «чому» — якісне, тому потрібні якісні методи. Аналітика покаже, ДЕ люди відвалюються, а інтерв’ю — ЧОМУ."],
+    ["Стейкхолдери", "Стейкхолдер каже: «Зробіть як у конкурента». Твої дії?",
+      "З’ясувати, яку проблему він хоче вирішити, і запропонувати перевірити гіпотезу на даних",
+      "Відмовити, бо копіювати — погано",
+      "Скопіювати без зайвих питань",
+      "Важливо не сперечатися, а повернути розмову до цілей бізнесу й користувачів і домовитися про спосіб перевірки."],
+    ["Метрики", "Яка метрика найкраще покаже, що редизайн оформлення замовлення спрацював?",
+      "Конверсія в покупку",
+      "Кількість лайків на Dribbble",
+      "Кількість екранів у макеті",
+      "Успіх дизайну вимірюють продуктовими метриками: конверсією, retention, task success, часом виконання задачі, а для перевірки — A/B-тестами."],
+    ["Дизайн-система", "Що таке дизайн-токени?",
+      "Іменовані значення (колір, відступ, шрифт), спільні для дизайну та коду",
+      "Ключі доступу до Figma API",
+      "Платні плагіни для Figma",
+      "Токени — основа дизайн-системи: змінюєш одне значення, і воно оновлюється всюди. У Figma їх реалізують через Variables."],
+    ["Handoff", "Що обов’язково передати розробникам, окрім основного екрана?",
+      "Стани, edge cases, помилки та порожні стани",
+      "Лише фінальний екран у PNG",
+      "Мудборд і референси",
+      "Розробники найчастіше питають саме про стани: завантаження, помилка, порожній список, довгий текст. Продумані edge cases — ознака зрілого дизайнера."],
+    ["Досвід", "Дослідження спростувало твою гіпотезу. Що робиш?",
+      "Переглядаю рішення на основі отриманих даних",
+      "Ігнорую результати — у мене достатньо досвіду",
+      "Шукаю інших респондентів, які зі мною погодяться",
+      "Інтерв’юер хоче побачити, що ти приймаєш рішення на основі даних, а не его. Спростована гіпотеза — теж результат."],
+    ["Пріоритети", "Що таке RICE?",
+      "Reach, Impact, Confidence, Effort — метод пріоритизації задач",
+      "Метод юзабіліті-тестування",
+      "Система кольорів для дашбордів",
+      "RICE допомагає порівнювати ідеї за охопленням, впливом, упевненістю та зусиллями. Схожі підходи: impact/effort матриця, MoSCoW."],
+    ["Платформи", "Яка ключова різниця між дизайном для iOS та Android?",
+      "iOS спирається на Human Interface Guidelines, Android — на Material Design з власними патернами навігації",
+      "Різниці немає, макети однакові",
+      "На iOS не буває таб-бару",
+      "Платформи мають різні системні компоненти, жести «назад», навігацію і типографіку. Middle має знати обидва гайдлайни і свідомо вирішувати, де відходити від них."],
+    ["AI", "Як правильно використовувати AI у роботі дизайнера?",
+      "Для прискорення рутини та пошуку ідей, критично перевіряючи результат",
+      "Як повну заміну дослідженню користувачів",
+      "Взагалі не використовувати, це непрофесійно",
+      "AI — інструмент, а не заміна мислення. Інтерв’юер хоче почути конкретні сценарії використання і те, як ти перевіряєш результат."]
+  ],
+  cases: [
+    ["Кейс", "Після редизайну конверсія в оформленні замовлення впала на 15%. Твій перший крок?",
+      "Подивитися аналітику воронки, щоб знайти, на якому кроці відвалюються користувачі",
+      "Одразу відкотити старий дизайн",
+      "Змінити колір кнопки «Оплатити»",
+      "Спершу треба знайти, де саме проблема: аналітика воронки, записи сесій, heatmaps. Потім гіпотези й швидкий тест."],
+    ["Кейс", "Тобі дали тиждень на нову фічу і немає часу на повне дослідження. Що робиш?",
+      "Збираю швидкі дані: аналітика, звернення в підтримку, 3–5 коротких інтерв’ю, і роблю MVP",
+      "Роблю так, як відчуваю",
+      "Відмовляюся, поки не буде 3 місяців на дослідження",
+      "Інтерв’юер перевіряє, чи вмієш ти працювати в реальних обмеженнях: брати найдешевші джерела даних і ризикувати свідомо."],
+    ["Figma AI", "Figma AI згенерував тобі екран логіну. Що далі?",
+      "Перевіряю його на UX-проблеми і доопрацьовую",
+      "Одразу віддаю в розробку",
+      "Видаляю — AI-дизайн використовувати не можна",
+      "AI дає чернетку. Твоя цінність як дизайнера в тому, щоб знайти проблеми (стани, помилки, доступність, тексти) і пояснити, чому ти їх виправив."],
+    ["Портфоліо", "На співбесіді просять розповісти кейс за 3 хвилини. На чому зосередишся?",
+      "На проблемі, своєму рішенні та результаті",
+      "Детально опишу кожен екран",
+      "Розповім історію компанії-замовника",
+      "За 3 хвилини важливо показати логіку мислення. Деталі екранів інтерв’юер попросить сам, якщо стане цікаво."]
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let level, deck, idx, score, answered, mistakes, current;
+
+function show(id) { ["start", "game", "result"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
+
+function renderLevels() {
+  $("levels").innerHTML = Object.entries(LEVELS).map(([key, l]) => {
+    const n = key === "mix" ? 15 : Q[key].length;
+    return `<button class="level" data-level="${key}" style="--c:${l.color}">
+      <span class="pill">${l.name}</span>
+      <div class="desc">${l.desc}</div>
+      <div class="n">${n} питань</div>
+    </button>`;
+  }).join("");
+  document.querySelectorAll(".level").forEach(b => b.onclick = () => start(b.dataset.level));
+}
+
+function start(key) {
+  level = key;
+  const l = LEVELS[key];
+  document.documentElement.style.setProperty("--accent", l.color);
+  document.documentElement.style.setProperty("--accent-bg", l.bg);
+  const pool = key === "mix" ? shuffle([...Q.junior, ...Q.middle, ...Q.cases]).slice(0, 15) : shuffle(Q[key]);
+  deck = pool; idx = 0; score = 0; mistakes = [];
+  show("game"); render();
+}
+
+function render() {
+  const [tag, q, right, w1, w2, expl] = deck[idx];
+  answered = false;
+  current = { q, right, expl, opts: shuffle([{ t: right, ok: true }, { t: w1 }, { t: w2 }]) };
+  $("num").textContent = `${String(idx + 1).padStart(2, "0")} / ${deck.length}`;
+  $("tag").textContent = tag;
+  $("question").textContent = q;
+  $("score").textContent = `✓ ${score}`;
+  $("bar").style.width = `${(idx / deck.length) * 100}%`;
+  $("opts").innerHTML = "";
+  current.opts.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="k">${i + 1}</span><span></span>`;
+    b.lastChild.textContent = o.t;
+    b.onclick = () => choose(i);
+    $("opts").appendChild(b);
+  });
+  $("feedback").className = "feedback";
+  $("next").className = "next";
+  $("next").textContent = idx === deck.length - 1 ? "Побачити результат →" : "Далі →";
+}
+
+function choose(i) {
+  if (answered) return;
+  answered = true;
+  const buttons = [...$("opts").children];
+  const ok = current.opts[i].ok;
+  buttons.forEach((b, j) => {
+    b.disabled = true;
+    if (current.opts[j].ok) b.classList.add("correct");
+    else if (j === i) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  if (ok) score++; else mistakes.push(current);
+  $("score").textContent = `✓ ${score}`;
+  $("bar").style.width = `${((idx + 1) / deck.length) * 100}%`;
+  const fb = $("feedback");
+  fb.innerHTML = `<b>${ok ? pick(["Правильно! 🎉", "Саме так! 👌", "Влучно! 🔥", "Так і є! ✅"]) : pick(["Не зовсім 🙃", "Майже, але ні 😅", "Ой, мимо 🤔"])}</b><span></span>`;
+  fb.lastChild.textContent = current.expl;
+  fb.className = `feedback show ${ok ? "ok" : "bad"}`;
+  $("next").className = "next show";
+  $("next").focus({ preventScroll: true });
+}
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+function next() {
+  if (!answered) return;
+  idx++;
+  if (idx < deck.length) render(); else finish();
+}
+
+function finish() {
+  const total = deck.length, pct = score / total;
+  $("rlevel").textContent = `Рівень: ${LEVELS[level].name}`;
+  $("rscore").textContent = `${score}/${total}`;
+  let v, t;
+  if (pct === 1) { v = "Ідеально! 🏆"; t = "Ти готовий(-а) до співбесіди. Тепер потренуйся відповідати вголос своїми словами."; }
+  else if (pct >= .8) { v = "Дуже добре! 💪"; t = "Залишилось кілька прогалин — переглянь пояснення нижче і пройди ще раз."; }
+  else if (pct >= .5) { v = "Непогано, але є над чим попрацювати 📚"; t = "Розбери помилки нижче: вони підкажуть, що повторити перед співбесідою."; }
+  else { v = "Час повторити матеріал 🌱"; t = "Не страшно — для цього й тренування. Переглянь пояснення і спробуй ще раз."; }
+  $("verdict").textContent = v; $("rtext").textContent = t;
+  const r = $("review");
+  r.innerHTML = mistakes.length ? "<h3>Розбір помилок</h3>" : "";
+  mistakes.forEach(m => {
+    const d = document.createElement("div");
+    d.className = "ritem";
+    d.innerHTML = `<div class="rq"></div><div class="ra"></div><div class="re"></div>`;
+    d.children[0].textContent = m.q;
+    d.children[1].textContent = "✓ " + m.right;
+    d.children[2].textContent = m.expl;
+    r.appendChild(d);
+  });
+  show("result");
+}
+
+$("next").onclick = next;
+$("quit").onclick = () => show("start");
+$("home").onclick = () => show("start");
+$("again").onclick = () => start(level);
+addEventListener("keydown", e => {
+  if ($("game").hidden) return;
+  if (["1", "2", "3"].includes(e.key)) choose(+e.key - 1);
+  if (e.key === "Enter" && answered) { e.preventDefault(); next(); }
+});
+
+renderLevels();
+</script>
+</body>
+</html>
