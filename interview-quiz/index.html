@@ -3,105 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Квіз: співбесіда UI/UX Junior / Middle</title>
+<title>Квіз: співбесіда UI/UX Junior / Middle · Projector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F4F4F6; --card: #FFFFFF; --ink: #14141F; --muted: #6B6B7B; --line: #E4E4EA;
-    --junior: #16A34A; --junior-bg: #DCFCE7;
-    --middle: #7C3AED; --middle-bg: #EDE9FE;
-    --cases: #EA580C; --cases-bg: #FFEDD5;
-    --mix: #2563EB; --mix-bg: #DBEAFE;
-    --ok: #16A34A; --ok-bg: #ECFDF3; --bad: #DC2626; --bad-bg: #FEF2F2;
-    --accent: var(--mix); --accent-bg: var(--mix-bg);
+    --blue: #3548FE; --black: #000; --white: #fff; --ink: #000; --muted: #5C5C66; --line: #E6E6E6; --soft: #F3F4FF;
+    --ok: #12A150; --ok-bg: #E9F8EF; --bad: #E5383B; --bad-bg: #FDECEC;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink);
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
-  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 10px 0 12px; }
-  p.lead { font-size: 18px; line-height: 1.5; color: #3D3D4D; margin: 0 0 28px; }
-  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
-  .level { text-align: left; border: 2px solid transparent; background: var(--card); border-radius: 20px; padding: 20px;
-    cursor: pointer; font: inherit; color: inherit; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; transition: transform .15s, border-color .15s, box-shadow .15s; }
-  .level:hover, .level:focus-visible { transform: translateY(-2px); border-color: var(--c); box-shadow: 0 8px 24px rgba(20,20,31,.08); outline: none; }
-  .level .pill { display: inline-block; background: var(--c); color: #fff; font-weight: 700; font-size: 14px; padding: 5px 12px; border-radius: 99px; }
-  .level .desc { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--muted); }
-  .level .n { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--c); }
-  .rules { margin-top: 28px; background: var(--card); border-radius: 16px; padding: 18px 20px; font-size: 15px; line-height: 1.55; color: #3D3D4D; }
+  html, body { margin: 0; min-height: 100%; background: var(--blue); color: var(--white);
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 72px; }
+  .brand { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; font-size: 13px; line-height: 1.15; letter-spacing: .02em; text-transform: uppercase; }
+  .brand .right { text-align: right; font-weight: 500; }
+  h1 { font-weight: 400; font-size: clamp(40px, 7vw, 76px); line-height: 1; letter-spacing: -.02em; margin: 56px 0 22px; }
+  p.lead { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.4; margin: 0 0 40px; max-width: 760px; }
+  h2.group { font-weight: 400; font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -.01em; margin: 44px 0 18px; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+  .level { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 210px; border: 0; border-radius: 0;
+    background: var(--white); color: var(--ink); padding: 18px 22px 22px; cursor: pointer; font: inherit; transition: transform .15s, box-shadow .15s; }
+  .level:hover, .level:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 0 -6px var(--black); outline: none; }
+  .level .head { display: flex; align-items: baseline; gap: 14px; }
+  .level .big { font-size: 56px; line-height: 1; font-weight: 400; }
+  .level .t { font-size: 22px; font-weight: 500; }
+  .level .desc { margin-top: 16px; font-size: 15px; line-height: 1.4; color: #222; }
+  .level .n { margin-top: auto; padding-top: 16px; font-size: 14px; font-weight: 600; color: var(--blue); }
+  .rules { margin-top: 40px; background: var(--black); padding: 22px 24px; font-size: 16px; line-height: 1.55; }
+  .rules b { color: #8F9BFF; }
 
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-  .back { background: none; border: 0; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; padding: 6px 0; }
-  .back:hover { color: var(--ink); }
-  .score { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .progress { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 22px; }
-  .progress > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .3s; }
-  .qcard { background: var(--card); border-radius: 24px; padding: 28px; box-shadow: 0 1px 2px rgba(20,20,31,.04); }
-  .meta { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .meta .num { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .meta .tag { background: var(--accent-bg); color: var(--accent); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; }
-  .q { font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; font-weight: 700; margin: 0 0 22px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 28px 0 16px; }
+  .back { background: none; border: 0; color: var(--white); font: inherit; font-size: 16px; cursor: pointer; padding: 6px 0; opacity: .85; }
+  .back:hover { opacity: 1; text-decoration: underline; }
+  .score { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; background: var(--black); padding: 8px 14px; }
+  .progress { height: 6px; background: rgba(255,255,255,.3); overflow: hidden; margin-bottom: 24px; }
+  .progress > i { display: block; height: 100%; width: 0; background: var(--white); transition: width .3s; }
+  .qcard { background: var(--white); color: var(--ink); padding: clamp(22px, 4vw, 40px); max-width: 820px; }
+  .meta { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .meta .num { font-size: 44px; line-height: 1; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .meta .of { color: var(--muted); font-size: 16px; }
+  .meta .tag { margin-left: auto; background: var(--blue); color: var(--white); font-size: 13px; font-weight: 600; padding: 6px 12px; }
+  .q { font-size: clamp(22px, 3.4vw, 32px); line-height: 1.2; font-weight: 500; letter-spacing: -.01em; margin: 0 0 26px; }
   .opts { display: grid; gap: 12px; }
-  .opt { display: flex; gap: 14px; align-items: flex-start; text-align: left; width: 100%; font: inherit; font-size: 16px; line-height: 1.45; color: var(--ink);
-    background: #F8F8FA; border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px; cursor: pointer; transition: border-color .15s, background .15s, transform .1s; }
-  .opt:hover:not(:disabled), .opt:focus-visible { border-color: var(--accent); background: #fff; outline: none; }
+  .opt { display: flex; gap: 16px; align-items: flex-start; text-align: left; width: 100%; font: inherit; font-size: 17px; line-height: 1.4; color: var(--ink);
+    background: var(--soft); border: 2px solid transparent; padding: 16px 18px; cursor: pointer; transition: border-color .15s, background .15s, transform .1s; }
+  .opt:hover:not(:disabled), .opt:focus-visible { border-color: var(--blue); background: #fff; outline: none; }
   .opt:active:not(:disabled) { transform: scale(.99); }
-  .opt .k { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1.5px solid var(--line); font-weight: 700; font-size: 14px; color: var(--muted); }
+  .opt .k { flex: none; width: 30px; height: 30px; display: grid; place-items: center; background: var(--blue); color: #fff; font-weight: 600; font-size: 15px; }
   .opt:disabled { cursor: default; }
   .opt.correct { border-color: var(--ok); background: var(--ok-bg); }
-  .opt.correct .k { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .opt.correct .k { background: var(--ok); }
   .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
-  .opt.wrong .k { background: var(--bad); border-color: var(--bad); color: #fff; }
-  .opt.dim { opacity: .55; }
-  .feedback { margin-top: 18px; border-radius: 16px; padding: 16px 18px; font-size: 15px; line-height: 1.55; display: none; }
+  .opt.wrong .k { background: var(--bad); }
+  .opt.dim { opacity: .5; }
+  .feedback { margin-top: 20px; padding: 18px 20px; font-size: 16px; line-height: 1.55; display: none; border-left: 4px solid; }
   .feedback.show { display: block; animation: pop .25s ease; }
-  .feedback.ok { background: var(--ok-bg); }
-  .feedback.bad { background: var(--bad-bg); }
-  .feedback b { display: block; font-size: 16px; margin-bottom: 4px; }
-  .next { margin-top: 18px; width: 100%; font: inherit; font-weight: 700; font-size: 17px; color: #fff; background: var(--ink);
-    border: 0; border-radius: 14px; padding: 16px; cursor: pointer; display: none; }
+  .feedback.ok { background: var(--ok-bg); border-color: var(--ok); }
+  .feedback.bad { background: var(--bad-bg); border-color: var(--bad); }
+  .feedback b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .next { margin-top: 20px; width: 100%; font: inherit; font-weight: 600; font-size: 18px; color: #fff; background: var(--black);
+    border: 0; padding: 18px; cursor: pointer; display: none; }
   .next.show { display: block; }
-  .next:hover { background: var(--accent); }
-  .keys { margin-top: 14px; text-align: center; font-size: 13px; color: var(--muted); }
+  .next:hover { background: var(--blue); }
+  .keys { margin-top: 16px; font-size: 14px; opacity: .8; }
   @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-  .result { text-align: center; }
-  .big { font-size: 72px; font-weight: 800; line-height: 1; margin: 18px 0 8px; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .verdict { font-size: 22px; font-weight: 700; margin: 8px 0 6px; }
-  .result p { color: #3D3D4D; font-size: 16px; line-height: 1.5; margin: 0 auto 22px; max-width: 520px; }
-  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn { font: inherit; font-weight: 700; font-size: 16px; border-radius: 14px; padding: 14px 22px; cursor: pointer; border: 2px solid var(--ink); background: var(--ink); color: #fff; }
-  .btn.ghost { background: transparent; color: var(--ink); }
-  .review { text-align: left; margin-top: 30px; display: grid; gap: 12px; }
-  .review h3 { margin: 0 0 4px; font-size: 18px; }
-  .ritem { background: var(--card); border-radius: 16px; padding: 16px 18px; font-size: 15px; line-height: 1.5; border-left: 4px solid var(--bad); }
-  .ritem .rq { font-weight: 700; margin-bottom: 6px; }
+  .result h1 { margin-top: 40px; }
+  .scorebig { font-size: clamp(96px, 18vw, 180px); font-weight: 400; line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums; margin: 8px 0 18px; }
+  .verdict { font-size: clamp(24px, 3.4vw, 34px); font-weight: 500; margin: 0 0 10px; }
+  .result p { font-size: 18px; line-height: 1.5; margin: 0 0 28px; max-width: 620px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { font: inherit; font-weight: 600; font-size: 17px; padding: 16px 24px; cursor: pointer; border: 2px solid var(--black); background: var(--black); color: #fff; }
+  .btn.ghost { background: var(--white); color: var(--ink); border-color: var(--white); }
+  .btn:hover { transform: translateY(-2px); }
+  .review { margin-top: 40px; display: grid; gap: 12px; max-width: 820px; }
+  .review h3 { margin: 0 0 6px; font-size: 28px; font-weight: 400; }
+  .ritem { background: var(--white); color: var(--ink); padding: 18px 20px; font-size: 16px; line-height: 1.5; border-left: 6px solid var(--bad); }
+  .ritem .rq { font-weight: 600; margin-bottom: 6px; }
   .ritem .ra { color: var(--ok); font-weight: 600; }
   .ritem .re { color: var(--muted); margin-top: 4px; }
+  footer { margin-top: 56px; font-size: 13px; opacity: .7; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="brand"><span>Квіз · Підготовка до співбесіди</span><span class="right">Creative &amp; Tech<br>Projector Online Institute</span></div>
 
   <!-- Старт -->
   <section id="start">
-    <div class="eyebrow">Projector · Тренування до співбесіди</div>
-    <h1>Квіз: співбесіда на UI/UX дизайнера</h1>
-    <p class="lead">Обери рівень. На кожне питання є 3 варіанти, правильний — лише один. Після відповіді побачиш пояснення, що хоче почути інтерв’юер.</p>
-    <div class="levels" id="levels"></div>
-    <div class="rules">⌨️ Можна грати з клавіатури: <b>1</b>, <b>2</b>, <b>3</b> — вибрати відповідь, <b>Enter</b> — далі. Варіанти щоразу перемішуються, тож проходь кілька разів.</div>
+    <h1>Співбесіда на UI/UX дизайнера</h1>
+    <p class="lead">Обери рівень або тему. На кожне питання є 3 варіанти, правильний — лише один. Після відповіді побачиш пояснення, що хоче почути інтерв’юер.</p>
+    <h2 class="group">За рівнем</h2>
+    <div class="levels" id="levels-level"></div>
+    <h2 class="group">За темою</h2>
+    <div class="levels" id="levels-topic"></div>
+    <div class="rules">⌨️ Можна грати з клавіатури: <b>1</b>, <b>2</b>, <b>3</b> — вибрати відповідь, <b>Enter</b> — далі. Питання й варіанти щоразу перемішуються, тож проходь кілька разів.</div>
   </section>
 
   <!-- Гра -->
   <section id="game" hidden>
     <div class="top">
-      <button class="back" id="quit">← До рівнів</button>
+      <button class="back" id="quit">← До вибору теми</button>
       <div class="score" id="score"></div>
     </div>
     <div class="progress"><i id="bar"></i></div>
     <div class="qcard">
-      <div class="meta"><span class="num" id="num"></span><span class="tag" id="tag"></span></div>
+      <div class="meta"><span class="num" id="num"></span><span class="of" id="of"></span><span class="tag" id="tag"></span></div>
       <h2 class="q" id="question"></h2>
       <div class="opts" id="opts"></div>
       <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
@@ -112,29 +121,35 @@
 
   <!-- Результат -->
   <section id="result" class="result" hidden>
-    <div class="eyebrow" id="rlevel"></div>
-    <div class="big" id="rscore"></div>
+    <h1 id="rlevel"></h1>
+    <div class="scorebig" id="rscore"></div>
     <div class="verdict" id="verdict"></div>
     <p id="rtext"></p>
     <div class="btns">
       <button class="btn" id="again">Пройти ще раз</button>
-      <button class="btn ghost" id="home">Обрати інший рівень</button>
+      <button class="btn ghost" id="home">Обрати іншу тему</button>
     </div>
     <div class="review" id="review"></div>
   </section>
 
+  <footer>освічені — вільні · Фідбек — в LMS</footer>
 </div>
 
 <script>
 const LEVELS = {
-  junior: { name: "Junior", color: "var(--junior)", bg: "var(--junior-bg)", desc: "Основи UX/UI, процес, Figma, доступність і софт-скіли." },
-  middle: { name: "Middle", color: "var(--middle)", bg: "var(--middle-bg)", desc: "Портфоліо, дослідження, метрики, дизайн-системи, робота з командою." },
-  cases:  { name: "Кейси",  color: "var(--cases)",  bg: "var(--cases-bg)",  desc: "Ситуаційні питання для обох рівнів, включно з Figma AI." },
-  mix:    { name: "Усе разом", color: "var(--mix)", bg: "var(--mix-bg)",   desc: "15 випадкових питань з усіх рівнів." }
+  junior:      { group: "level", name: "Junior",        desc: "Основи UX/UI, процес, Figma, доступність і софт-скіли." },
+  middle:      { group: "level", name: "Middle",        desc: "Портфоліо, дослідження, метрики, дизайн-системи, робота з командою." },
+  cases:       { group: "level", name: "Кейси",         desc: "Ситуаційні питання для обох рівнів, включно з Figma AI." },
+  mix:         { group: "level", name: "Усе разом",     desc: "20 випадкових питань з усіх тем.", size: 20 },
+  composition: { group: "topic", name: "Композиція",    desc: "Гештальт, баланс, ритм, контраст, фокус і білий простір." },
+  mobile:      { group: "topic", name: "iOS і Android", desc: "З лекції «Мобільний дизайн»: Material 3 Expressive, HIG, Liquid Glass." },
+  employment:  { group: "topic", name: "Перший офер",   desc: "З лекції «Працевлаштування»: портфоліо, кейси, тестові." },
+  claude:      { group: "topic", name: "Claude та AI",  desc: "Промпти, перевірка результату, Claude у роботі дизайнера." }
 };
 
 // [тег, питання, правильна відповідь, неправильна 1, неправильна 2, пояснення]
 const Q = {
+
   junior: [
     ["Основи UX", "Чим UX відрізняється від UI?",
       "UX — це логіка та досвід взаємодії, UI — візуальний шар інтерфейсу",
@@ -260,35 +275,226 @@ const Q = {
       "Детально опишу кожен екран",
       "Розповім історію компанії-замовника",
       "За 3 хвилини важливо показати логіку мислення. Деталі екранів інтерв’юер попросить сам, якщо стане цікаво."]
+  ],
+  composition: [
+    ["Композиція", "Що таке правило третин?",
+      "Розміщення ключових елементів на перетинах ліній, що ділять площину на сітку 3 × 3",
+      "Відступи завширшки в 1/3 екрана з кожного боку",
+      "Використання не більше трьох кольорів у макеті",
+      "Правило третин допомагає уникнути «мертвого» центру й зробити композицію динамічнішою. Його часто використовують для фото, банерів і hero-блоків."],
+    ["Гештальт", "Що описує закон близькості?",
+      "Елементи, розташовані поруч, сприймаються як одна група",
+      "Схожі кольори зливаються в один",
+      "Важливі кнопки мають бути ближче до краю екрана",
+      "Близькість — головний інструмент групування: підпис має стояти ближче до свого поля, ніж до сусіднього. Відступи всередині групи менші, ніж між групами."],
+    ["Гештальт", "Що описує закон схожості?",
+      "Схожі за кольором, формою чи розміром елементи сприймаються як пов’язані",
+      "Усі кнопки в продукті мають бути однаковими за розміром",
+      "Схожі екрани треба об’єднувати в один",
+      "Тому всі посилання одного кольору, а всі основні кнопки одного стилю: користувач розуміє, що вони працюють однаково."],
+    ["Простір", "Навіщо в композиції потрібен негативний (білий) простір?",
+      "Він дає «повітря», групує елементи і фокусує увагу на головному",
+      "Це незаповнене місце, яке краще чимось зайняти",
+      "Він потрібен лише в мінімалістичному стилі",
+      "Порожнє місце — активний елемент композиції. Достатньо простору навколо елемента підсилює його важливість не гірше за розмір чи колір."],
+    ["Сканування", "Що описують F-патерн і Z-патерн?",
+      "Траєкторію, якою погляд сканує сторінку",
+      "Два типи модульних сіток",
+      "Форми кнопок у Material Design",
+      "F-патерн типовий для текстових сторінок і списків, Z-патерн — для простих лендингів. Важливе розміщують там, куди погляд потрапляє першим."],
+    ["Фокус", "Що таке фокусна точка композиції?",
+      "Головний елемент, на який погляд потрапляє першим",
+      "Завжди геометричний центр екрана",
+      "Логотип компанії",
+      "На екрані має бути одна головна точка фокусу, зазвичай це ключова дія або заголовок. Якщо «кричить» усе, не кричить нічого."],
+    ["Баланс", "Що таке асиметричний баланс?",
+      "Різні за розміром елементи врівноважені візуальною вагою та положенням",
+      "Дзеркальне розміщення елементів відносно центру",
+      "Помилка, коли макет «перекошений»",
+      "Асиметричний баланс виглядає живіше за симетричний: великий світлий блок можна врівноважити меншим, але темним і контрастним."],
+    ["Ритм", "Що створює ритм у композиції інтерфейсу?",
+      "Повторення однакових відступів, стилів і форм",
+      "Анімації, синхронізовані з музикою",
+      "Повтор того самого контенту на кількох екранах",
+      "Ритм робить інтерфейс передбачуваним і спокійним. Саме тому важливі система відступів і повторювані компоненти."],
+    ["Вирівнювання", "Навіщо вирівнювати елементи по спільних лініях?",
+      "Невидимі лінії поєднують елементи і створюють відчуття порядку",
+      "Щоб усе стояло по центру",
+      "Вирівнювання потрібне лише для тексту",
+      "Елементи, вирівняні по одній лінії, сприймаються як пов’язані, а макет читається легше. Вирівнювання за лівим краєм зазвичай читабельніше, ніж по центру."],
+    ["Контраст", "Що таке контраст у композиції?",
+      "Різниця між елементами за розміром, кольором чи вагою, яка виділяє головне",
+      "Тільки чорний текст на білому тлі",
+      "Налаштування яскравості монітора",
+      "Контраст будує ієрархію: заголовок відрізняється від тексту, основна кнопка — від другорядної. Слабкий контраст = «каша», де незрозуміло, що головне."]
+  ],
+  mobile: [
+    ["Android", "Яка мінімальна зона дотику в Android за Material Design?",
+      "48 dp",
+      "44 dp",
+      "32 dp",
+      "48 dp — мінімальна зона дотику в Android. 44 pt — це значення з Apple HIG для iOS. Їх легко переплутати, тож запам’ятай пару: iOS 44 pt, Android 48 dp."],
+    ["Android", "З яким кроком у Material Design задають відступи й розміри?",
+      "4 dp: 8, 16, 24…",
+      "5 dp: 10, 15, 20…",
+      "10 dp: 10, 20, 30…",
+      "У Material відступи й розміри кратні 4 dp. Це те саме, що 8pt-система, лише з кроком удвічі дрібнішим."],
+    ["Android", "Ширина від 600 до 839 dp — до якого size class належить екран?",
+      "Розкладний (середній) екран",
+      "Телефон",
+      "Великий екран",
+      "Size classes у Material: до 600 dp — телефон, 600–839 dp — розкладний, від 840 dp — великий екран."],
+    ["Android", "Що в Android зазвичай відповідає за головну дію екрана?",
+      "FAB (floating action button)",
+      "Navigation bar",
+      "Top app bar",
+      "FAB — плаваюча кнопка головної дії. Navigation bar знизу — для 3–5 розділів, top app bar — для назви екрана й допоміжних дій."],
+    ["Android", "Які три ключові зміни приніс Material 3 Expressive?",
+      "Рух, колір і форма",
+      "Скевоморфізм, тіні та градієнти",
+      "Темна тема, новий шрифт і звуки",
+      "Рух — пружні «живі» анімації, колір — dynamic color, форма — нові форми кнопок і карток та акцентна типографіка."],
+    ["Android", "Що таке dynamic color у Material 3?",
+      "Тема застосунку, яка підлаштовується під шпалери користувача",
+      "Колір, що змінюється залежно від часу доби",
+      "Анімовані градієнти на кнопках",
+      "Dynamic color генерує палітру зі шпалер користувача. Тому дизайнеру важливо перевіряти макет з різними кольоровими схемами."],
+    ["Android", "Чи підходить expressive-дизайн для банківського застосунку?",
+      "Не завжди: Google прямо пише, що це не рішення для всього",
+      "Так, він підходить для будь-якого продукту",
+      "Ні, у фінтеху Material заборонений",
+      "З лекції: Google сам наводить банкінг як приклад, де expressive може бути зайвим, а частина людей хоче спокійнішу версію. Стиль обирають під продукт і аудиторію."],
+    ["iOS", "Для чого за HIG використовують Liquid Glass?",
+      "Для навігації та елементів керування, а не для контенту",
+      "Для всіх карток з контентом",
+      "Лише для фонового зображення",
+      "Правила з лекції: скло — не в контенті, кастомне скло — помірно й лише на найважливіших елементах, а прозоре clear-скло — над фото чи відео. Читабельність перевіряйте на реальному контенті."],
+    ["iOS", "Для чого в iOS призначений tab bar?",
+      "Для навігації між розділами, а не для дій",
+      "Для головної дії екрана",
+      "Лише для налаштувань",
+      "Tab bar перемикає розділи застосунку. Дія на кшталт «Створити» в ньому — типова помилка; пошук в iOS часто виносять окремою вкладкою в кінці."],
+    ["iOS", "Який системний шрифт iOS?",
+      "SF Pro",
+      "Roboto",
+      "Inter",
+      "В iOS — SF Pro і іконки SF Symbols, в Android — Roboto і Material Symbols."],
+    ["iOS", "Як в iOS зазвичай повертаються на попередній екран?",
+      "Свайпом від лівого краю або кнопкою «назад» угорі",
+      "Лише системною кнопкою «назад» унизу",
+      "Подвійним тапом по екрану",
+      "В iOS — свайп від краю та кнопка вгорі, в Android — системний жест «назад». Тому один і той самий флоу проєктують з урахуванням платформи."],
+    ["iOS", "Що робить large title в iOS?",
+      "Великий заголовок, який зменшується під час скролу",
+      "Заголовок, який завжди займає пів екрана",
+      "Назва застосунку на іконці",
+      "Large title — характерний патерн iOS: великий заголовок на старті, а під час прокрутки він «згортається» у навігаційну панель."]
+  ],
+  employment: [
+    ["Портфоліо", "Скільки часу більшість рекрутерів витрачає на перегляд портфоліо?",
+      "Менше 3 хвилин",
+      "10–15 хвилин",
+      "Близько години",
+      "З лекції: 80% рекрутерів дивляться портфоліо менше 3 хвилин. Тому найсильніший кейс ставте першим."],
+    ["Портфоліо", "Що краще для портфоліо початківця?",
+      "2–3 глибокі кейси з процесом",
+      "10+ гарних картинок без пояснень",
+      "Один кейс, зате дуже великий",
+      "Рекрутеру важливо побачити мислення. Кейс має читатися без вас: приблизно 40/60 тексту й візуалу для UX-кейсу і 50/50 для UI."],
+    ["Кейс", "Яка структура сильного кейсу?",
+      "Проблема → дослідження → рішення → прототип → результат",
+      "Мудборд → UI → анімації",
+      "Опис компанії → список інструментів → фінальні екрани",
+      "Також вкажіть свою роль і команду. Навчальний проєкт теж кейс, якщо в ньому видно процес і рішення."],
+    ["Тестове", "Який обсяг тестового завдання вважається нормальним?",
+      "До 4–8 годин",
+      "2–3 тижні роботи",
+      "Редизайн усього застосунку",
+      "Редизайн «усього застосунку» — тривожний знак. Питайте, хто перевірить роботу, коли буде фідбек і чи потрапить вона в продукт."],
+    ["Ринок", "Чому компанії дедалі частіше шукають Product Designer, а не «просто» UI/UX?",
+      "Їм потрібна людина, яка думає про продукт і метрики, а не лише малює екрани",
+      "Бо UI/UX-дизайн більше не потрібен",
+      "Бо Product Designer — це те саме, що менеджер продукту",
+      "Вчіться пояснювати, яку бізнес-задачу розв’язує ваш дизайн. Це питання точно буде на співбесіді."],
+    ["AI", "Як показати навички роботи з AI у кейсі?",
+      "Описати, як AI пришвидшив дослідження чи варіанти, і що ти вирішив(-ла) сам(-а)",
+      "Написати, що весь кейс зробив AI",
+      "Не згадувати AI взагалі",
+      "«AI tools in the design process» уже з’являється у вимогах до Junior. Плюсом буде показати і AI, і власні рішення."]
+  ],
+  claude: [
+    ["Claude", "Що таке Claude?",
+      "AI-асистент від Anthropic",
+      "Плагін для Figma від Google",
+      "Генератор лише зображень",
+      "Claude — AI-асистент від Anthropic. Він працює з текстом, кодом, файлами й зображеннями, а через конектори — з іншими інструментами."],
+    ["Claude", "Для яких задач дизайнеру найкраще підходить Claude?",
+      "Аналіз, UX-тексти, код прототипів і перевірка макетів за гайдлайнами",
+      "Повна заміна інтерв’ю з користувачами",
+      "Лише переклад текстів",
+      "Саме так Claude описано в лекції про AI-інструменти 2026. Дослідження з реальними людьми AI не замінює."],
+    ["Промпт", "Який промпт дасть кращий результат?",
+      "Ціль, платформа, стани (завантаження, помилка, порожній стан) та обмеження",
+      "«Зроби гарний екран банку»",
+      "Одне слово: «банк»",
+      "Як у прикладі з лекції: «Ціль: за 10 секунд увійти в банк і побачити баланс. Платформа: iOS 27 за HIG…» Чим конкретніший контекст, тим менше шаблонності."],
+    ["Промпт", "Що радить Anthropic щодо шрифтів, кольору й руху в промпті?",
+      "Задавати їх окремо, інакше AI видає шаблонний «AI slop»",
+      "Не згадувати їх зовсім — AI сам знає краще",
+      "Описати одним словом: «сучасно»",
+      "Порада з лекції: продумайте задачу до промпту, окремо задайте типографіку, колір і рух і перевіряйте результат скріншотом."],
+    ["Промпт", "Навіщо в промпті писати «Дай 3 різні варіанти — я оберу і допрацюю»?",
+      "Щоб порівняти підходи, а рішення залишилось за дизайнером",
+      "Щоб AI працював довше",
+      "Щоб відповідь була коротшою",
+      "AI прискорює кожен етап, але рішення приймає дизайнер: що залишити, що викинути і чому."],
+    ["Перевірка", "Як перевірити екран, який згенерував AI?",
+      "Подивитися скріншот і звірити з гайдлайнами (HIG, Material 3) та доступністю",
+      "Довіряти без перевірки",
+      "Перевіряти лише, чи немає орфографічних помилок",
+      "Типові проблеми AI-макетів: забуті стани, замалі зони дотику, слабкий контраст, «чужі» для платформи патерни."],
+    ["Інтеграції", "Чи може Claude працювати з Figma напряму?",
+      "Так, через конектор Figma він може читати й створювати макети",
+      "Ні, лише через скріншоти",
+      "Лише експортувати PNG",
+      "Через конектор (MCP) Claude читає структуру файлу, а також створює й редагує фрейми. Результат усе одно перевіряє дизайнер."],
+    ["Етика", "Чи можна вставити в AI конфіденційні дані клієнта, які під NDA?",
+      "Лише якщо це дозволяють правила компанії та клієнта, інакше знеособити дані",
+      "Так, завжди можна",
+      "Так, якщо попросити AI нікому не розповідати",
+      "Перед роботою з AI дізнайтеся правила компанії щодо даних. Знеособлення (замінити імена, суми, назви) — безпечний варіант за замовчуванням."]
   ]
+
 };
 
 const $ = id => document.getElementById(id);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const ALL = () => Object.values(Q).flat();
 
 let level, deck, idx, score, answered, mistakes, current;
 
 function show(id) { ["start", "game", "result"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
 
 function renderLevels() {
-  $("levels").innerHTML = Object.entries(LEVELS).map(([key, l]) => {
-    const n = key === "mix" ? 15 : Q[key].length;
-    return `<button class="level" data-level="${key}" style="--c:${l.color}">
-      <span class="pill">${l.name}</span>
-      <div class="desc">${l.desc}</div>
-      <div class="n">${n} питань</div>
-    </button>`;
-  }).join("");
+  ["level", "topic"].forEach(g => {
+    const items = Object.entries(LEVELS).filter(([, l]) => l.group === g);
+    $(`levels-${g}`).innerHTML = items.map(([key, l], i) => {
+      const n = key === "mix" ? l.size : Q[key].length;
+      return `<button class="level" data-level="${key}">
+        <span class="head"><span class="big">${i + 1}</span><span class="t">${l.name}</span></span>
+        <span class="desc">${l.desc}</span>
+        <span class="n">${n} питань →</span>
+      </button>`;
+    }).join("");
+  });
   document.querySelectorAll(".level").forEach(b => b.onclick = () => start(b.dataset.level));
 }
 
 function start(key) {
   level = key;
-  const l = LEVELS[key];
-  document.documentElement.style.setProperty("--accent", l.color);
-  document.documentElement.style.setProperty("--accent-bg", l.bg);
-  const pool = key === "mix" ? shuffle([...Q.junior, ...Q.middle, ...Q.cases]).slice(0, 15) : shuffle(Q[key]);
-  deck = pool; idx = 0; score = 0; mistakes = [];
+  deck = key === "mix" ? shuffle(ALL()).slice(0, LEVELS.mix.size) : shuffle(Q[key]);
+  idx = 0; score = 0; mistakes = [];
   show("game"); render();
 }
 
@@ -296,7 +502,8 @@ function render() {
   const [tag, q, right, w1, w2, expl] = deck[idx];
   answered = false;
   current = { q, right, expl, opts: shuffle([{ t: right, ok: true }, { t: w1 }, { t: w2 }]) };
-  $("num").textContent = `${String(idx + 1).padStart(2, "0")} / ${deck.length}`;
+  $("num").textContent = idx + 1;
+  $("of").textContent = `/ ${deck.length}`;
   $("tag").textContent = tag;
   $("question").textContent = q;
   $("score").textContent = `✓ ${score}`;
@@ -336,7 +543,6 @@ function choose(i) {
   $("next").className = "next show";
   $("next").focus({ preventScroll: true });
 }
-const pick = a => a[Math.floor(Math.random() * a.length)];
 
 function next() {
   if (!answered) return;
@@ -346,7 +552,7 @@ function next() {
 
 function finish() {
   const total = deck.length, pct = score / total;
-  $("rlevel").textContent = `Рівень: ${LEVELS[level].name}`;
+  $("rlevel").textContent = LEVELS[level].name;
   $("rscore").textContent = `${score}/${total}`;
   let v, t;
   if (pct === 1) { v = "Ідеально! 🏆"; t = "Ти готовий(-а) до співбесіди. Тепер потренуйся відповідати вголос своїми словами."; }
