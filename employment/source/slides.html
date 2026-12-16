@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Працевлаштування: UI/UX Beginner — джерело слайдів</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; font-family: 'Inter', system-ui, sans-serif; font-weight: 400; color: #fff; }
+  .s { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #3548FE; margin: 0 auto 40px; }
+  .s.dark { background: #000; }
+  .s.title { background: url(title-bg.png) center / cover; }
+  h1 { position: absolute; left: 90px; top: 106px; right: 90px; font-size: 120px; line-height: .92; font-weight: 400; letter-spacing: -0.005em; }
+  .title h1 { top: 110px; font-size: 128px; right: 520px; }
+  .body { position: absolute; left: 90px; top: 330px; width: 1250px; font-size: 52px; line-height: 1.21; }
+  .body.low { top: 790px; }
+  .body.wide { width: 1700px; }
+  .src { position: absolute; left: 90px; bottom: 34px; right: 90px; font-size: 24px; opacity: .72; line-height: 1.3; }
+  .dark .src { opacity: .55; }
+
+  /* divider */
+  .num { position: absolute; left: 90px; top: 106px; font-size: 120px; line-height: .92; color: #3548FE; }
+  .dark h1.bottom { top: auto; bottom: 64px; }
+  .big-emoji { position: absolute; right: 150px; top: 120px; font-size: 300px; line-height: 1; }
+
+  /* contents */
+  .toc { position: absolute; left: 90px; top: 300px; font-size: 128px; line-height: 1.12; }
+  .toc div span { display: inline-block; width: 140px; color: #3548FE; }
+  .toc-label { color: #3548FE; }
+
+  /* cards */
+  .cards { position: absolute; left: 80px; right: 80px; top: 402px; height: 597px; display: flex; gap: 60px; }
+  .card { flex: 1; background: #fff; color: #000; position: relative; }
+  .card .n { position: absolute; left: 22px; top: 62px; font-size: 140px; line-height: .75; }
+  .card .t { position: absolute; left: 130px; top: 116px; right: 24px; font-size: 60px; line-height: 1; }
+  .card .d { position: absolute; left: 60px; right: 40px; top: 238px; font-size: 40px; line-height: 1.15; }
+  .card .d b { font-weight: 600; }
+  .cards.top { top: 330px; height: 560px; }
+
+  /* stats */
+  .stats { position: absolute; left: 80px; right: 80px; top: 360px; display: flex; gap: 60px; }
+  .stat { flex: 1; }
+  .stat .v { font-size: 230px; line-height: 1; letter-spacing: -0.03em; }
+  .stat .l { font-size: 44px; line-height: 1.2; margin-top: 30px; max-width: 540px; }
+
+  /* bar chart */
+  .chart { position: absolute; left: 90px; right: 90px; top: 330px; }
+  .row { display: flex; align-items: center; height: 88px; font-size: 44px; }
+  .row .k { width: 380px; }
+  .row .bar { height: 60px; background: #fff; border-radius: 0 4px 4px 0; margin-right: 24px; }
+  .row.hl .bar { background: #000; }
+  .row.hl .k, .row.hl .v { font-weight: 600; }
+  .row .v { font-variant-numeric: tabular-nums; }
+
+  /* vertical bars */
+  .vchart { position: absolute; left: 90px; right: 90px; top: 330px; height: 540px; display: flex; align-items: flex-end; gap: 70px; border-bottom: 2px solid rgba(255,255,255,.5); }
+  .vcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .vcol .v { font-size: 64px; margin-bottom: 18px; }
+  .vcol .bar { width: 100%; background: #fff; border-radius: 4px 4px 0 0; }
+  .vcol.hl .bar { background: #000; }
+  .vlabels { position: absolute; left: 90px; right: 90px; top: 885px; display: flex; gap: 70px; font-size: 36px; text-align: center; }
+  .vlabels div { flex: 1; }
+
+  /* table */
+  .table { position: absolute; left: 80px; top: 300px; width: 1760px; background: #fff; color: #000; padding: 26px 40px; }
+  .table table { width: 100%; border-collapse: collapse; font-size: 36px; }
+  .table th { text-align: left; color: #3548FE; font-weight: 600; padding: 14px 0; }
+  .table td { padding: 17px 0; border-top: 2px solid #e6e6e6; }
+  .table td:first-child { font-weight: 600; width: 34%; }
+
+  /* flow */
+  .flow { position: absolute; left: 80px; right: 80px; top: 420px; display: flex; gap: 40px; }
+  .step { flex: 1; background: #fff; color: #000; padding: 26px 26px 30px; height: 250px; position: relative; border-radius: 10px; }
+  .step .h { font-size: 38px; font-weight: 600; }
+  .step .p { font-size: 34px; color: #3548FE; margin-top: 30px; line-height: 1.15; }
+  .step:not(:last-child)::after { content: '→'; position: absolute; right: -36px; top: 92px; font-size: 40px; color: #fff; }
+  .flow-note { position: absolute; left: 90px; top: 740px; width: 1700px; font-size: 44px; line-height: 1.2; }
+
+  /* big statement */
+  .huge { position: absolute; left: 80px; top: 360px; font-size: 470px; line-height: 1; letter-spacing: -0.04em; }
+  .huge-side { position: absolute; left: 640px; top: 440px; width: 1150px; font-size: 56px; line-height: 1.2; }
+
+  .cat { position: absolute; right: 80px; bottom: 40px; width: 450px; }
+  .tag { display: inline-block; background: #000; color: #fff; padding: 4px 14px; border-radius: 6px; }
+  .quote { position: absolute; left: 1360px; top: 330px; width: 470px; background: #fff; color: #000; padding: 34px; font-size: 34px; line-height: 1.2; }
+  .quote small { display: block; margin-top: 18px; font-size: 26px; color: #3548FE; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="s title">
+  <h1>Працевлаштування: UI/UX Beginner</h1>
+</section>
+
+<!-- 2 -->
+<section class="s dark">
+  <h1 class="toc-label">зміст</h1>
+  <div class="toc">
+    <div><span>1</span>Стан ринку</div>
+    <div><span>2</span>Гроші</div>
+    <div><span>3</span>Складнощі</div>
+    <div><span>4</span>Поради</div>
+  </div>
+  <div class="big-emoji">🧭</div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <h1>Хто вже відгукувався на першу вакансію? 🙋</h1>
+  <div class="body low" style="top: 870px; font-size: 120px; line-height: .92;">Вступ</div>
+</section>
+
+<!-- 4 -->
+<section class="s">
+  <h1>Мета заняття</h1>
+  <div class="body wide">Подивитися на ринок для UI/UX-початківців без рожевих окулярів: що кажуть цифри DOU і Djinni станом на кінець 2026 року, де саме складно, і що реально допомагає отримати перший офер.</div>
+  <div class="src">Усі цифри в презентації — з відкритої аналітики DOU та Djinni; джерело й дата вказані на кожному слайді.</div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <h1>Звідки цифри</h1>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><div class="t">DOU</div><div class="d">Зарплатні опитування дизайнерів: зима 2025, літо 2025, зима 2026.</div></div>
+    <div class="card"><div class="n">2</div><div class="t">jobs.dou</div><div class="d">Тренди: кількість вакансій і відгуків на вакансію за категоріями, щомісяця.</div></div>
+    <div class="card"><div class="n">3</div><div class="t">Djinni</div><div class="d">Блог «Лампа», квартальна аналітика й живі вакансії за ключем UI/UX.</div></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="s dark">
+  <div class="num">1</div>
+  <div class="big-emoji">📊</div>
+  <h1 class="bottom">Стан ринку</h1>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <h1>Ринок дизайну в цифрах</h1>
+  <div class="stats">
+    <div class="stat"><div class="v">~7000</div><div class="l">дизайнерів одночасно шукають роботу на Djinni</div></div>
+    <div class="stat"><div class="v">~300</div><div class="l">відкритих вакансій для дизайнерів</div></div>
+    <div class="stat"><div class="v">5%</div><div class="l">найнятих дизайнерів — без досвіду</div></div>
+  </div>
+  <div class="src">Djinni, «+100$ у зарплатах: ринок праці для дизайнерів в ІТ», 30.10.2025</div>
+</section>
+
+<!-- 8 -->
+<section class="s">
+  <h1>Конкуренція зростає</h1>
+  <div class="vchart">
+    <div class="vcol"><div class="v">31</div><div class="bar" style="height: 225px"></div></div>
+    <div class="vcol"><div class="v">44</div><div class="bar" style="height: 320px"></div></div>
+    <div class="vcol hl"><div class="v">55</div><div class="bar" style="height: 400px"></div></div>
+    <div class="vcol"><div class="v">23,5</div><div class="bar" style="height: 171px; background: rgba(255,255,255,.45)"></div></div>
+  </div>
+  <div class="vlabels"><div>Дизайн, березень</div><div>Дизайн, серпень</div><div><b>Дизайн, вересень</b></div><div>Середнє по IT, вересень</div></div>
+  <div class="src">Відгуків на одну вакансію Djinni у 2026 році: +25% за місяць, найшвидше серед топ-5 категорій. Аналітика Djinni Q1 2026; Djinni, 08.10.2026</div>
+</section>
+
+<!-- 9 -->
+<section class="s">
+  <h1>Відгуків на вакансію: DOU</h1>
+  <div class="chart">
+    <div class="row"><div class="k">Front End</div><div class="bar" style="width: 1000px"></div><div class="v">274</div></div>
+    <div class="row"><div class="k">QA</div><div class="bar" style="width: 403px"></div><div class="v">111</div></div>
+    <div class="row"><div class="k">Project Manager</div><div class="bar" style="width: 253px"></div><div class="v">69</div></div>
+    <div class="row hl"><div class="k">Дизайн</div><div class="bar" style="width: 229px"></div><div class="v">63</div></div>
+    <div class="row"><div class="k">Analyst</div><div class="bar" style="width: 91px"></div><div class="v">25</div></div>
+    <div class="row"><div class="k">Marketing</div><div class="bar" style="width: 72px"></div><div class="v">20</div></div>
+  </div>
+  <div class="body" style="top: 875px; width: 1700px; font-size: 40px;">У дизайні за пів року стало на 30% менше вакансій (295 → 214), а відгуків на кожну — у 1,5 раза більше (41 → 63).</div>
+  <div class="src">jobs.dou.ua/trends, вересень 2026 (порівняння з лютим 2026)</div>
+</section>
+
+<!-- 10 -->
+<section class="s">
+  <h1>Скільки UI/UX-вакансій для 0–1 року досвіду?</h1>
+  <div class="huge">0</div>
+  <div class="huge-side">На DOU у категорії «Дизайн» з фільтром «до 1 року» — 15 вакансій. Жодна з них не UI/UX чи Product: це графіка, моушн, гейм-дизайн та інженерні Design-ролі.</div>
+  <div class="src">jobs.dou.ua/vacancies, категорія «Дизайн», досвід 0–1 рік, грудень 2026</div>
+</section>
+
+<!-- 11 -->
+<section class="s">
+  <h1>Що пишуть у вакансіях Junior</h1>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><div class="t">«Junior»</div><div class="d">…але «від 2 років досвіду» і англійська B1. Таких оголошень на Djinni кілька.</div></div>
+    <div class="card"><div class="n">2</div><div class="t">684 відгуки</div><div class="d">На одну вакансію Junior+/Middle UI/UX з 1405 переглядів: кожен другий, хто відкрив, відгукнувся.</div></div>
+    <div class="card"><div class="n">3</div><div class="t">AI-first</div><div class="d">З’являються ролі «AI Product Designer»: AI у процесі — вже не бонус, а очікування.</div></div>
+  </div>
+  <div class="src">Живі вакансії Djinni за ключем UI/UX, грудень 2026 (усього 24 вакансії)</div>
+</section>
+
+<!-- 12 -->
+<section class="s">
+  <h1>Зсув до Product Design</h1>
+  <div class="table" style="top: 330px;">
+    <table>
+      <tr><th></th><th>Літо 2025</th><th>Зима 2026</th></tr>
+      <tr><td>Product Designer</td><td>30%</td><td>44%</td></tr>
+      <tr><td>UI/UX Designer</td><td>55%</td><td>47%</td></tr>
+      <tr><td>Медіана Product Design</td><td>$2 955</td><td>$3 000</td></tr>
+      <tr><td>Медіана UI/UX</td><td>$2 000</td><td>$1 730</td></tr>
+    </table>
+  </div>
+  <div class="body" style="top: 800px; width: 1700px; font-size: 44px;">Компанії шукають людину, яка думає про продукт і метрики, а не лише «малює екрани». Вчіться пояснювати, яку бізнес-задачу розв’язує ваш дизайн.</div>
+  <div class="src">DOU, зарплати non-tech: літо 2025 та зима 2026. Частки — серед респондентів групи UI/UX + Product</div>
+</section>
+
+<!-- 13 -->
+<section class="s dark">
+  <div class="num">2</div>
+  <div class="big-emoji">💸</div>
+  <h1 class="bottom">Гроші</h1>
+</section>
+
+<!-- 14 -->
+<section class="s">
+  <h1>Зарплати дизайнерів</h1>
+  <div class="table">
+    <table>
+      <tr><th>Показник</th><th>Медіана, $ після податків</th><th>Джерело</th></tr>
+      <tr><td>Junior UI/UX</td><td>$800</td><td>DOU, зима 2025</td></tr>
+      <tr><td>UI/UX, 1–2 роки досвіду</td><td>$810</td><td>DOU, зима 2025</td></tr>
+      <tr><td>UI/UX, усі рівні</td><td>$1 730</td><td>DOU, зима 2026</td></tr>
+      <tr><td>Product Design, усі рівні</td><td>$3 000</td><td>DOU, зима 2026</td></tr>
+      <tr><td>UI/UX + Product за кордоном</td><td>$3 500 проти $2 300 в Україні</td><td>DOU, зима 2026</td></tr>
+    </table>
+  </div>
+  <div class="src">У зимовому звіті 2026 медіана Junior UI/UX знизилася на $150 відносно попередньої хвилі.</div>
+</section>
+
+<!-- 15 -->
+<section class="s">
+  <h1>Зарплата росте з досвідом</h1>
+  <div class="vchart">
+    <div class="vcol hl"><div class="v">$810</div><div class="bar" style="height: 110px"></div></div>
+    <div class="vcol"><div class="v">$1 400</div><div class="bar" style="height: 190px"></div></div>
+    <div class="vcol"><div class="v">$3 300</div><div class="bar" style="height: 448px"></div></div>
+  </div>
+  <div class="vlabels"><div><b>1–2 роки</b></div><div>3–5 років</div><div>5+ років</div></div>
+  <div class="src">Медіана зарплати UI/UX-дизайнерів за досвідом, DOU, зима 2025 (дані грудня 2024)</div>
+</section>
+
+<!-- 16 -->
+<section class="s">
+  <h1>Перший офер: чого чекати</h1>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><div class="t">$300–800</div><div class="d">Діапазон, який називали початківці, що знайшли першу роботу в IT.</div></div>
+    <div class="card"><div class="n">2</div><div class="t">$500 → $700</div><div class="d">Медіана найму в IT без досвіду і з 1 роком досвіду на Djinni.</div></div>
+    <div class="card"><div class="n">3</div><div class="t">+$100–200</div><div class="d">Типове підвищення через пів року на першій роботі.</div></div>
+  </div>
+  <div class="src">DOU, «Рекрутери мовчать, а зарплата від $300», 16.01.2025; аналітика Djinni Q1 2026 (медіана для розробників)</div>
+</section>
+
+<!-- 17 -->
+<section class="s">
+  <h1>Що піднімає зарплату</h1>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><div class="t">Англійська</div><div class="d">Перехід з Upper-Intermediate на Advanced — приблизно <b>+$1000</b> до медіани UI/UX і Product.</div></div>
+    <div class="card"><div class="n">2</div><div class="t">Тип компанії</div><div class="d">Продуктові та outstaff-компанії платять більше, ніж сервісні.</div></div>
+    <div class="card"><div class="n">3</div><div class="t">Роль</div><div class="d">Product Designer заробляє помітно більше за UI/UX на кожному рівні досвіду.</div></div>
+  </div>
+  <div class="src">DOU, зарплати дизайнерів: зима 2025 і зима 2026</div>
+</section>
+
+<!-- 18 -->
+<section class="s dark">
+  <div class="num">3</div>
+  <div class="big-emoji">🧗</div>
+  <h1 class="bottom">Складнощі</h1>
+</section>
+
+<!-- 19 -->
+<section class="s">
+  <h1>Чому зараз важко</h1>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><div class="t">Досвід</div><div class="d">Вакансій «від 1 року» на Djinni стало 80–90 замість 35. Без досвіду — лише <span style="white-space:nowrap">6–8%</span>.</div></div>
+    <div class="card"><div class="n">2</div><div class="t">Конкуренція</div><div class="d">55 відгуків на вакансію дизайнера проти 23,5 у середньому по IT.</div></div>
+    <div class="card"><div class="n">3</div><div class="t">Тиша</div><div class="d">Найчастіша відповідь — ніякої. Відмови приходять за добу, «так» — тижнями.</div></div>
+  </div>
+  <div class="src">Djinni, 30.10.2025 та 08.10.2026; DOU, «Рекрутери мовчать…», 16.01.2025</div>
+</section>
+
+<!-- 20 -->
+<section class="s">
+  <h1>Шлях до оферу</h1>
+  <div class="flow">
+    <div class="step"><div class="h">Відгук</div><div class="p">резюме + портфоліо</div></div>
+    <div class="step"><div class="h">Скринінг</div><div class="p">рекрутер, 15–30 хв</div></div>
+    <div class="step"><div class="h">Тестове</div><div class="p">часто неоплачуване</div></div>
+    <div class="step"><div class="h">Інтерв’ю</div><div class="p">розбір кейсів з дизайнером</div></div>
+    <div class="step"><div class="h">Офер</div><div class="p">онбординг від тижня до 3 міс.</div></div>
+  </div>
+  <div class="flow-note">Зазвичай 3–4 етапи. Медіанний час найму на Djinni — 31 день, а пошук першої роботи в IT у деяких початківців тривав до 8 місяців.</div>
+  <div class="src">DOU, «Рекрутери мовчать…», 16.01.2025; аналітика Djinni Q1 2026</div>
+</section>
+
+<!-- 21 -->
+<section class="s">
+  <h1>Тестові завдання</h1>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><div class="t">Обсяг</div><div class="d">Нормальне тестове — до 4–8 годин. Редизайн «усього застосунку» — тривожний знак.</div></div>
+    <div class="card"><div class="n">2</div><div class="t">Питайте</div><div class="d">Хто перевірить, коли буде фідбек і чи потрапить робота в продукт.</div></div>
+    <div class="card"><div class="n">3</div><div class="t">У портфоліо</div><div class="d">Добре зроблене тестове — готовий кейс для портфоліо (якщо немає NDA).</div></div>
+  </div>
+  <div class="src">З історії на dev.ua: тестове на кілька ігор, обкладинку й редизайн UI перевіряли понад тиждень і відмовили через «незавершену ідею».</div>
+</section>
+
+<!-- 22 -->
+<section class="s">
+  <h1>AI змінює вимоги до джуна</h1>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><div class="t">80%+</div><div class="d">дизайнерів користуються ChatGPT; третина UI/UX — Midjourney.</div></div>
+    <div class="card"><div class="n">2</div><div class="t">Nice to have</div><div class="d">«AI tools in the design process» уже з’являється у вимогах до Junior UI/UX.</div></div>
+    <div class="card"><div class="n">3</div><div class="t">Ваш плюс</div><div class="d">Покажіть у кейсі, як AI пришвидшив дослідження чи варіанти — і що ви вирішили самі.</div></div>
+  </div>
+  <div class="src">DOU, зарплати дизайнерів, зима 2025; вакансія Junior UI/UX на Djinni, 2026</div>
+</section>
+
+<!-- 23 -->
+<section class="s dark">
+  <div class="num">4</div>
+  <div class="big-emoji">🚀</div>
+  <h1 class="bottom">Поради</h1>
+</section>
+
+<!-- 24 -->
+<section class="s">
+  <h1>Портфоліо, яке читають</h1>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><div class="t">3 хвилини</div><div class="d">80% рекрутерів витрачають на портфоліо менше 3 хв. Найсильніший кейс — першим.</div></div>
+    <div class="card"><div class="n">2</div><div class="t">2–3 кейси</div><div class="d">Краще три глибокі кейси з процесом, ніж десять гарних картинок.</div></div>
+    <div class="card"><div class="n">3</div><div class="t">Текст/візуал</div><div class="d">Приблизно 40/60 для UX-кейсу і 50/50 для UI. Кейс має читатися без вас.</div></div>
+  </div>
+  <div class="src">DOU, «Как оформить портфолио дизайнеру. Советы рекрутера» (автор переглянула 2000+ портфоліо)</div>
+</section>
+
+<!-- 25 -->
+<section class="s">
+  <h1>Структура сильного кейсу</h1>
+  <div class="flow">
+    <div class="step"><div class="h">Проблема</div><div class="p">кому й чому погано зараз</div></div>
+    <div class="step"><div class="h">Дослідження</div><div class="p">конкуренти, інтерв’ю, дані</div></div>
+    <div class="step"><div class="h">Рішення</div><div class="p">варіанти і чому обрали цей</div></div>
+    <div class="step"><div class="h">Прототип</div><div class="p">флоу, тест з людьми</div></div>
+    <div class="step"><div class="h">Результат</div><div class="p">метрика або висновок</div></div>
+  </div>
+  <div class="flow-note">Вкажіть свою роль і команду. Навчальний проєкт — теж кейс, якщо в ньому видно процес і рішення, а не лише фінальний макет.</div>
+</section>
+
+<!-- 26 -->
+<section class="s">
+  <h1>Профіль і резюме</h1>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><div class="t">Навички</div><div class="d">Figma є в 60%+ вакансій дизайнерів. Пишіть інструменти так, як у вакансіях.</div></div>
+    <div class="card"><div class="n">2</div><div class="t">Ставка</div><div class="d">Орієнтир для старту — $500–800. Завищена ставка відсікає ще до скринінгу.</div></div>
+    <div class="card"><div class="n">3</div><div class="t">Англійська</div><div class="d">55% UI/UX мають Upper-Intermediate+. Навіть B1 відкриває більше вакансій.</div></div>
+  </div>
+  <div class="src">Djinni, 30.10.2025; DOU, зарплати дизайнерів, зима 2025; DOU, «Рекрутери мовчать…», 2025</div>
+</section>
+
+<!-- 27 -->
+<section class="s">
+  <h1>Куди ще стукати</h1>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><div class="t">Суміжні ролі</div><div class="d">Для 0–1 року є вакансії у графіці, моушні, гейм-дизайні. Це вхід у команду.</div></div>
+    <div class="card"><div class="n">2</div><div class="t">Стажування</div><div class="d">Внутрішнє навчання в компаніях — найлегший шлях до першого найму.</div></div>
+    <div class="card"><div class="n">3</div><div class="t">Свої проєкти</div><div class="d">Волонтерські проєкти, фриланс, pet-проєкти — це досвід, який можна вписати в резюме.</div></div>
+  </div>
+  <div class="src">jobs.dou.ua, грудень 2026; DOU, «Рекрутери мовчать…», 2025</div>
+</section>
+
+<!-- 28 -->
+<section class="s">
+  <h1>План на 4 тижні</h1>
+  <div class="table">
+    <table>
+      <tr><th>Тиждень</th><th>Що зробити</th><th>Результат</th></tr>
+      <tr><td>1. Портфоліо</td><td>Переписати 2–3 кейси за структурою</td><td>Сайт або Behance</td></tr>
+      <tr><td>2. Профілі</td><td>Djinni, DOU, LinkedIn: ключові слова, ставка</td><td>Профіль у пошуку</td></tr>
+      <tr><td>3. Відгуки</td><td>5 цільових відгуків щодня з супровідним листом</td><td>30+ відгуків</td></tr>
+      <tr><td>4. Аналіз</td><td>Що спрацювало, фідбек від ментора</td><td>Оновлене портфоліо</td></tr>
+    </table>
+  </div>
+  <div class="src">Пошук — це марафон: закладайте 2–8 місяців і щотижня переглядайте, що працює.</div>
+</section>
+
+<!-- 29 -->
+<section class="s">
+  <h1>Практика · ⏳ 40 хв</h1>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><div class="t">Кейс</div><div class="d">Перепишіть свій найкращий кейс: проблема → рішення → результат.</div></div>
+    <div class="card"><div class="n">2</div><div class="t">Профіль</div><div class="d">Оновіть профіль на Djinni: ключові слова, англійська, чесна ставка.</div></div>
+    <div class="card"><div class="n">3</div><div class="t">Відгук</div><div class="d">Знайдіть одну вакансію й напишіть супровідний лист на 5 речень.</div></div>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="s">
+  <h1>Які у вас питання?</h1>
+  <div class="body" style="top: 870px; font-size: 120px; line-height: .92;">Фідбек — в LMS</div>
+  <img class="cat" src="cat.png" alt="">
+</section>
+
+</body>
+</html>
