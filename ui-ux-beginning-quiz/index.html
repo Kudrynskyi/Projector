@@ -66,6 +66,20 @@
     border: 0; padding: 18px; cursor: pointer; display: none; }
   .next.show { display: block; }
   .next:hover { background: var(--blue); }
+  .who { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .who label { display: block; font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+  .who form { display: flex; gap: 8px; }
+  .who input { flex: 1; min-width: 0; font: inherit; font-size: 17px; color: var(--ink); background: #fff; border: 2px solid #8A8A94; border-radius: 0; padding: 12px 14px; }
+  .who input:focus { border-color: var(--blue); outline: none; }
+  .who form button { font: inherit; font-weight: 600; font-size: 16px; color: #fff; background: var(--blue); border: 0; padding: 0 20px; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chips:empty { display: none; }
+  .chip { font: inherit; font-size: 15px; color: var(--ink); background: var(--soft); border: 0; padding: 10px 14px; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+  .chip:hover, .chip:focus-visible { box-shadow: inset 0 0 0 2px var(--blue); outline: none; }
+  .chip.on { background: var(--ok-bg); color: #0B6B35; font-weight: 600; }
+  .top .side { display: flex; align-items: center; gap: 16px; }
+  a.board { color: var(--white); font-size: 16px; text-underline-offset: 3px; }
+  .btn { display: inline-block; text-decoration: none; }
   .keys { margin-top: 16px; font-size: 14px; opacity: .8; }
   @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
@@ -101,6 +115,7 @@
     <div class="levels" id="levels-level"></div>
     <h2 class="group">За темою курсу</h2>
     <div class="levels" id="levels-topic"></div>
+    <div class="rules" style="margin-bottom: -24px">🏆 Граєте групою? Під кожним питанням впишіть, хто відповів правильно, і бали з'являться на сторінці <a href="score.html" target="_blank" style="color: #8F9BFF; font-weight: 700">Рахунок</a>. Вони зберігаються лише в цьому браузері.</div>
     <div class="rules">⌨️ Можна грати з клавіатури: <b>1</b>, <b>2</b>, <b>3</b>, <b>4</b> вибирають відповідь, <b>Enter</b> веде далі. Питання й варіанти щоразу перемішуються.</div>
   </section>
 
@@ -108,7 +123,7 @@
   <section id="game" hidden>
     <div class="top">
       <button class="back" id="quit">← До вибору режиму</button>
-      <div class="score" id="score"></div>
+      <div class="side"><a class="board" href="score.html" target="_blank">Рахунок ↗</a><div class="score" id="score"></div></div>
     </div>
     <div class="progress"><i id="bar"></i></div>
     <div class="qcard">
@@ -116,6 +131,15 @@
       <h2 class="q" id="question"></h2>
       <div class="opts" id="opts"></div>
       <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="who">
+        <label for="who">Хто відповів правильно?</label>
+        <form id="whoform">
+          <input id="who" type="text" maxlength="40" placeholder="Ім'я" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+          <button>Додати</button>
+        </form>
+        <div class="chips" id="awarded" aria-live="polite"></div>
+        <div class="chips" id="players"></div>
+      </div>
       <button class="next" id="next">Далі →</button>
     </div>
     <div class="keys">1 · 2 · 3 · 4: відповідь &nbsp;·&nbsp; Enter: далі</div>
@@ -129,6 +153,7 @@
     <p id="rtext"></p>
     <div class="btns">
       <button class="btn" id="again">Пройти ще раз</button>
+      <a class="btn ghost" href="score.html" target="_blank">Рахунок гравців ↗</a>
       <button class="btn ghost" id="home">Обрати інший режим</button>
     </div>
     <div class="review" id="review"></div>
@@ -137,6 +162,7 @@
   <footer>освічені — вільні · Фідбек — в LMS</footer>
 </div>
 
+<script src="score.js"></script>
 <script>
 const AI_TOPIC = "AI native product designer";
 
@@ -964,7 +990,7 @@ const $ = id => document.getElementById(id);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
-let mode, deck, idx, score, answered, mistakes, current;
+let mode, deck, idx, score, answered, mistakes, current, awarded;
 
 function show(id) { ["start", "game", "result"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
 
@@ -990,6 +1016,9 @@ function start(m) {
 function render() {
   const [tag, , q, right, w1, w2, w3, expl] = deck[idx];
   answered = false;
+  awarded = [];
+  $("who").value = "";
+  renderNames();
   current = { q, right, expl, opts: shuffle([{ t: right, ok: true }, { t: w1 }, { t: w2 }, { t: w3 }]) };
   $("num").textContent = idx + 1;
   $("of").textContent = `/ ${deck.length}`;
@@ -1010,6 +1039,40 @@ function render() {
   $("next").className = "next";
   $("next").textContent = idx === deck.length - 1 ? "Побачити результат →" : "Далі →";
 }
+
+// Імена під питанням: зелені вже отримали бал (клік скасовує), решта додаються одним кліком.
+function renderNames() {
+  const chip = (name, on) => {
+    const b = document.createElement("button");
+    b.className = on ? "chip on" : "chip";
+    b.textContent = on ? `✓ ${name} +1  ✕` : `+ ${name}`;
+    b.setAttribute("aria-label", on ? `Скасувати бал: ${name}` : `Додати бал: ${name}`);
+    b.onclick = () => on ? unaward(name) : award(name);
+    return b;
+  };
+  $("awarded").replaceChildren(...awarded.map(n => chip(n, true)));
+  $("players").replaceChildren(...Score.ranked().map(p => p.name).filter(n => !awarded.includes(n))
+    .sort((a, b) => a.localeCompare(b, "uk")).map(n => chip(n, false)));
+}
+
+function award(raw) {
+  // Кілька імен можна ввести через кому. За одне питання гравець отримує лише один бал.
+  raw.split(",").forEach(part => {
+    const name = Score.add(part, 1);
+    if (!name) return;
+    if (awarded.includes(name)) Score.add(name, -1); else awarded.push(name);
+  });
+  renderNames();
+}
+
+function unaward(name) {
+  Score.add(name, -1);
+  awarded = awarded.filter(n => n !== name);
+  renderNames();
+}
+
+// Ім'я, яке вписали, але не підтвердили, теж зараховується.
+function commitName() { award($("who").value); $("who").value = ""; }
 
 function choose(i) {
   if (answered) return;
@@ -1035,6 +1098,7 @@ function choose(i) {
 
 function next() {
   if (!answered) return;
+  commitName();
   idx++;
   if (idx < deck.length) render(); else finish();
 }
@@ -1064,11 +1128,13 @@ function finish() {
 }
 
 $("next").onclick = next;
-$("quit").onclick = () => show("start");
+$("quit").onclick = () => { commitName(); show("start"); };
+$("whoform").onsubmit = e => { e.preventDefault(); if ($("who").value.trim()) commitName(); else next(); };
+Score.onChange(() => { if (!$("game").hidden) renderNames(); });
 $("home").onclick = () => show("start");
 $("again").onclick = () => start(mode);
 addEventListener("keydown", e => {
-  if ($("game").hidden) return;
+  if ($("game").hidden || e.target.closest?.(".who, a")) return;
   if (["1", "2", "3", "4"].includes(e.key)) choose(+e.key - 1);
   if (e.key === "Enter" && answered && e.target !== $("quit")) { e.preventDefault(); next(); }
 });
