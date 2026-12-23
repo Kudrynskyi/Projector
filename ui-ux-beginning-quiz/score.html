@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рахунок · Квіз UI/UX Design Beginning · Projector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #3548FE; --black: #000; --white: #fff; --ink: #000; --muted: #5C5C66; --line: #E6E6E6; --soft: #F3F4FF;
+    --ok: #12A150; --ok-bg: #E9F8EF; --bad: #E5383B; --bad-bg: #FDECEC;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--blue); color: var(--white);
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 72px; }
+  .brand { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; font-size: 13px; line-height: 1.15; letter-spacing: .02em; text-transform: uppercase; }
+  .brand .right { text-align: right; font-weight: 500; }
+  h1 { font-weight: 400; font-size: clamp(40px, 7vw, 76px); line-height: 1; letter-spacing: -.02em; margin: 56px 0 22px; }
+  p.lead { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.4; margin: 0 0 40px; max-width: 760px; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  li { display: flex; align-items: center; gap: 20px; background: var(--white); color: var(--ink); padding: 16px 22px; }
+  li.first { background: var(--black); color: var(--white); }
+  .rank { flex: none; min-width: 48px; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .name { flex: 1; min-width: 0; font-size: clamp(20px, 3vw, 28px); line-height: 1.2; font-weight: 500; overflow-wrap: anywhere; }
+  .pts { font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .edit { display: flex; gap: 6px; }
+  .edit button { width: 40px; height: 40px; font: inherit; font-size: 20px; color: inherit; background: none; border: 1px solid currentColor; opacity: .6; cursor: pointer; }
+  .edit button:hover, .edit button:focus-visible { opacity: 1; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+  .btn { font: inherit; font-weight: 600; font-size: 17px; padding: 16px 24px; cursor: pointer; border: 2px solid var(--black); background: var(--black); color: #fff; text-decoration: none; }
+  .btn.ghost { background: var(--white); color: var(--ink); border-color: var(--white); }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) { li { gap: 12px; padding: 14px; } .rank, .pts { font-size: 32px; } .rank { min-width: 26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span>Квіз · UI/UX Design Beginning</span><span class="right">Creative &amp; Tech<br>Projector Online Institute</span></div>
+  <h1>Рахунок</h1>
+  <p class="lead" id="lead"></p>
+  <ol id="list"></ol>
+  <div class="btns">
+    <a class="btn" href="./">До квізу</a>
+    <button class="btn ghost" id="clear">Очистити рахунок</button>
+  </div>
+</div>
+<script src="score.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+
+function render() {
+  const players = Score.ranked();
+  $("lead").textContent = players.length
+    ? "Кількість правильних відповідей. Сторінка оновлюється сама, поки квіз відкритий в іншій вкладці."
+    : "Поки що порожньо. Впишіть під питанням ім'я того, хто відповів правильно, і воно з'явиться тут.";
+  $("clear").hidden = !players.length;
+  $("list").replaceChildren(...players.map(p => {
+    const rank = players.findIndex(x => x.score === p.score) + 1; // однаковий бал ділить місце
+    const li = document.createElement("li");
+    if (rank === 1) li.className = "first";
+    li.innerHTML = `<span class="rank">${rank}</span><span class="name"></span>
+      <span class="edit"><button data-d="-1">−</button><button data-d="1">+</button></span><span class="pts">${p.score}</span>`;
+    li.querySelector(".name").textContent = p.name;
+    li.querySelectorAll("button").forEach(b => {
+      b.setAttribute("aria-label", `${b.dataset.d > 0 ? "Додати" : "Зняти"} бал: ${p.name}`);
+      b.onclick = () => { Score.add(p.name, +b.dataset.d); render(); };
+    });
+    return li;
+  }));
+}
+
+// Перший клік просить підтвердження, другий очищає.
+let armed = null;
+function disarm() { clearTimeout(armed); armed = null; $("clear").textContent = "Очистити рахунок"; }
+$("clear").onclick = () => {
+  if (armed) { disarm(); Score.clear(); render(); return; }
+  $("clear").textContent = "Видалити всі бали?";
+  armed = setTimeout(disarm, 4000);
+};
+
+Score.onChange(render);
+render();
+</script>
+</body>
+</html>
